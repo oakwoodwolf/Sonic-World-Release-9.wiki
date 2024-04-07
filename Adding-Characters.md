@@ -204,6 +204,7 @@ Do note the gallery WILL crash, as the bio isn't set yet!
 The item number refers to the characters constant/numerical id, and the text is the typical bio text.
 ### 3.3 - Character.xml stuff
 Assuming you started out modding release 9, or using a mod as a starting point, you will notice various elements not yet included, such as step types, colours, and stats. This sub-section will cover those, based on which file you edit them in
+
 ####  Player.bb
 This houses various flags of importance, if you want your character to use these, add your character to their switch case.
 
@@ -215,6 +216,9 @@ This houses various flags of importance, if you want your character to use these
 
 * **Player_IsARobot** is a function that tells the game if the character is robotic. Its only affect is breath bubbles do not appear if you are a robot underwater.
 
+#### Player_Actionhelpers.bb
+
+* **Player_CanLightDash**  and **Player_CanWallKick** - Determines if the character can do either of the respective actions.
 #### Player_Animation.bb
 A lot of frame-based effects are handled here, particularly in Player_Animate. 
 
@@ -235,11 +239,52 @@ More general effects, such as chaos emeralds, trails and auras are here. Theres 
 * **;drowning** - jumping to this comment shows all of the drowning times. It defaults to 30 but you can enter anything. -1 = infinite breath.
 * **Player_IsPowerChar** - a method that returns true if the character is a power type. This allows them to break metal boxes and also changes how teammates follow you.
 
+#### Player_Management.bb
+* **; Some skills performable anytime** - this is a set of skills that can be activated in almost any state, such as Gamma's aim. Add your character's skill here if you want this to be available
+
+#### Player_Motion.bb
+* **Player_Motion_PetPlacements** - This is only important if you want a follower like Cream and Big.
+* **Player_FollowerHolding_ByFeet** - There's three methods to control how followers hold you in certain actions, whether it be like triangle dive, holding feet, or a latch. If your character has a flight or glide this may be useful.
+
+#### Player_Physics.bb
+This is where the speed, jump height and scale factor come in. you can add your character to the appropriate value of each.
+
+#### Player_Voices.bb
+* **Player_LoadJumpSounds** - While voices are automatically loaded, a nuanced detail often neglected is each character has a different pitch jump sound. Adding a case for your character can make it the same. This can be ignored as it has a default. `i` is the pitch of the normal jump sound, `h` is the pitch of the classic jump sound and `h` is for unique jump sounds.
+
+#### Games_Resources_Texture_Info.bb
+This script is mostly the colour values for every character. Add unique ones of your own to avoid pure black defaults.
+
+#### Menu_Text.bb
+These three arrays contain the name of the character in the game. It is important to have.
+* **CharNames** - the first line of the Character select name
+* **CharNames2** - the second line of the Character select name
+* **SingleCharNames** - more casual character name.
+
+The colours and name combine to make the gallery look like this.
 
 ![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/c03257eb-8b8c-4af2-83b6-6d9d5e105193)
 
+
+
 ### 3.4 - Rivals
 The last vital thing to add is a set of pre-defined rivals, as if not set, rival missions may crash.
+1. Go to the Player_ReturnChosenRival function in Player_Management.bb.
+2. Add a case for CHAR_TRI with 4 possible rivals near the end before CHAR_TMH, like so:
+```
+	Case CHAR_TRI:
+		Select(try)
+	Case 1: Return CHAR_NAC
+	Case 2: Return CHAR_AMY
+	Case 3: Return CHAR_EGR
+	Case 4: Return CHAR_EGW
+	End Select
+
+```
+Now chosen rivals will no longer crash.
+
+If you want your character to face Eggman Nega Instead of Eggman, add them to the `` function in `Objects_Enemies.bb`
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/f6e398e7-b996-4955-bb83-f483d82fcac1)
 
 
 
