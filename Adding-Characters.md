@@ -28,7 +28,7 @@ You will need to go across various files depending on how heavily you're going t
 *  **Game_Resources_Models.bb** - _for extracting the animations from the model to assign_
 
 For the sake of this tutorial I'll show how I did Skill 2 (a clone of an existing skill) and Jump Action (A character-specific variant of an existing skill).
-
+### 2.1 - Adding Existing Skills
 1. Decide what you want! Play different characters in the game and find the abilities that best fit the character on an individual basis. Then, check **Player_ActionHelpers.bb** to see what their function names are called. For Trip, I'll be using Amy's Double Jump, Blaze's Fireball, and Tiara's Beam Attack. Also note how the initiation is a switch case.
 2. Start with adding the existing skills to your character in **Player_ActionHelpers.bb.**
 You can either add a new case in each section with CHAR_TRI
@@ -68,4 +68,101 @@ End Select
 ```
 The comments at the end of the line tell you what animation is extracted and corresponds to the animations in PlayerAnimation, i.e ClimbIdle is extracted and imported as `ANIMATION_CLIMBIDLE`, and this is what you'd use.
 
-4. For the fireball, little needs to be changed
+4. For the fireball, little needs to be changed. Since we want it to be just like Blaze's, just copy any case for CHAR_BLA and add CHAR_TRI
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/d475be70-3627-4279-8290-b6bb502e44c7)
+Truncated version of the Update function for throw. In short, it chooses per-character the sound and projectile (Bomb) to throw
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/f6689153-6fb1-4944-86bb-81099162b488)
+Blaze uses BOMB_FLAME, feel free to change the type of bomb to any other type to see what combinations there are.
+Some characters also have another throw skill, which is determined by throwtype, and usually uses `Object_Bomb_Create5`, spawning projectiles in a pentagonal radius.
+
+***
+
+The Bomb variants are as follows:
+### List of Projectiles
+* BOMB_BOX
+* BOMB_BULLET
+* BOMB_BULLET2
+* BOMB_BULLET3
+* BOMB_SPEAR 
+* BOMB_SPEARWATER
+* BOMB_BOOMERANG 
+* BOMB_NOTE
+* BOMB_BLOB
+* BOMB_FLAME
+* BOMB_PSYCHIC
+* BOMB_ROCKET
+* BOMB_TYPHOON
+* BOMB_BUBBLES
+* BOMB_PUNCH
+* BOMB_MINION
+* BOMB_GUM
+* BOMB_ICE
+* BOMB_SHOCK
+* BOMB_CHEESE
+* BOMB_FROGGY
+* BOMB_HANDBLADE 
+* BOMB_RING
+* BOMB_HEART
+* BOMB_FLOWER
+* BOMB_BOMB
+* BOMB_BLADE
+* BOMB_SHOT
+* BOMB_CURSE
+* BOMB_DART
+* BOMB_EXPLOSIVE 
+* BOMB_BEAM
+* BOMB_WIND
+* BOMB_FIREBAL
+* BOMB_BIGBOMB
+* BOMB_KNIFE
+* BOMB_HURRICANE 
+* BOMB_TIRE
+* BOMB_LEAF
+* BOMB_ORB
+* BOMB_GEAR
+* BOMB_ROCK
+* BOMB_JUSTICE
+* BOMB_HOOKSHOT
+* BOMB_CUBETRAIL 
+* BOMB_BELLYFLOP 
+
+***
+
+5. If you set the cases correctly, Trip should now shoot a fireball. With this mod at the moment, it may be out of order, that is because we gotta add new functionality to an existing move.
+
+### 2.2 - Adding Skill Variants.
+Most skills in the game are just given unique tips but are technically the same action (Dummy Ring, Boomerang, Tire, Whirlwind and Sonic Wind are all one action with character and throwtype checks). You may have already noticed this in the previous section, but now we're going to make our own.
+
+For this example we will add a special version of the double jump that does the following
+* Damages enemies
+* Can climb walls if it ends touching one.
+#### Adding damage capability.
+1. Check the values in its initiate script to see if it's to your liking. I changed nothing from `Player_Action_DoubleJump_Initiate` or `Player_Action_DoubleJump`. Most of the changes were elsewhere. This first part is where Player_Animation and Player_Management kicks in.
+2. In the player management script you'll see a section with the comment `; Determine if attacking`. Add this to the end of the check, right before the first `Then`:
+`Or (p\Character=CHAR_TRI And p\Action=ACTION_DOUBLEJUMP)`.
+This means the double-jump ONLY attacks if the character is Trip.
+3. Repeat this but with the section with the comment `; Determine if doing spin jump attack`. This will give it the same properties as a jump attack.
+There's several sections commented appropriately for the property you want. The others not affected by this but are useful to know include:
+* `; Determine if attacking strongly` - _use this instead of the regular attacking in most cases. Most skills fall under this category_.
+* `; Determine if doing targeter attack` - _adding your action to this will make it have homing capabilities on the ground._
+* `; Determine if doing targeter air attack` - _adding your action to this will make it have homing capabilities in the air._
+* `; Determine if stomping` - _Only stomp and bounce uses this. if you want attacks to have similar properties, add it here. Only relevant in Rival battles._
+After this, your double jump should be able to damage enemies. Be sure to double-check that the double-jump for other characters works as normal in case you overrode their properties.
+
+#### Adding Climbing capability.
+This one is tougher, as climbing checks are in several places. Adding specific capabilities to moves work as follows.
+1. In Player_Management.bb, find the comment:
+``; If the character's on the ground, apply deceleration based on the current slope, and
+		; check if he has not enough speed to go further.``
+This is where the climbing flag is located.
+2. Add this to the if statement before the brackets close: `Or (p\Action=ACTION_DOUBLEJUMP and p\Character=CHAR_TRI)`
+This will allow the flag to be active while Trip is in the double jump action.
+3. In `Player_ActionHelpers.bb`, there is another Climb check in the `Player_Land` function. At the start of the if statement, add double jump like the image below.
+4. Before the End If, add another else if for the double jump. Add a switch case or if statement to make it initiate climbing if you are Trip.
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/793ba8aa-7224-40e3-853d-b3b2f212bf7d)
+5._ Optionally, if you want to alter the climbing speed. Its value stored in `Player_Physics.bb` as CLIMB_SPEED. In the Player_Physics Function, you will see a switch case for actions, including climb. Simply, add another character specific switch to alter the speed value as you like._
+
+After following all this, you got a character with a distinct Jump Action and a Skill 1! Skill 2 and Skill 3 can be added the same way, just alter the Player_ActionHelpers.bb for it. That's the hardest part done!
+
+
+
