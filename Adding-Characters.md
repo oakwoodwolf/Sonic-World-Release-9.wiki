@@ -215,6 +215,27 @@ This houses various flags of importance, if you want your character to use these
 
 * **Player_IsARobot** is a function that tells the game if the character is robotic. Its only affect is breath bubbles do not appear if you are a robot underwater.
 
+#### Player_Animation.bb
+A lot of frame-based effects are handled here, particularly in Player_Animate. 
+
+* **;Step sound** - this comment points to a set of switch statements for sounds made during movement. Put your character into the most fitting case. It either plays step sounds, hover sounds or levitate sounds.
+
+* **Player_PlayRandomStep** - this function controls the step sounds played. These can be normal, doll (Tails Doll), Swoosh (Skates), Water (Chaos), or Metal. Assign the ones you prefer onto your character.
+
+* **;Climbing sound, ;Flying sound, ;Levitation/hovering sound, ;Gliding sound **- add your character to the desired sounds here. In Trip's case, I assigned a unique climbing sound for her.
+
+* **;ruby cubes effect** - adds the special ruby cubes effect mods on the Infinite ori has.
+
+#### Player_effects.bb
+More general effects, such as chaos emeralds, trails and auras are here. Theres only a few things of note
+* **Player_SuperAuraShouldFire** - a function that determines if the aura is reddish instead of yellow.
+* **Create_Emerald.tEmerald** - creates the emerald mesh. Has a switch statement to determine whether to use the Sol or Chaos Emeralds. If you know how to add your own meshes, you could even make your own emerald mesh and see if it can be coloured or not by it.
+
+#### Player_ExtraManagement.bb
+* **;drowning** - jumping to this comment shows all of the drowning times. It defaults to 30 but you can enter anything. -1 = infinite breath.
+* **Player_IsPowerChar** - a method that returns true if the character is a power type. This allows them to break metal boxes and also changes how teammates follow you.
+
+
 ![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/c03257eb-8b8c-4af2-83b6-6d9d5e105193)
 
 ### 3.4 - Rivals
