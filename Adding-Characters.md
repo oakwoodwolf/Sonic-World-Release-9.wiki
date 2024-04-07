@@ -202,7 +202,22 @@ Do note the gallery WILL crash, as the bio isn't set yet!
 2. in the list element, add a line like this: 
 `<item no="45" text="Put your bio here"/>`
 The item number refers to the characters constant/numerical id, and the text is the typical bio text.
-### 3.3 - Rivals
+### 3.3 - Character.xml stuff
+Assuming you started out modding release 9, or using a mod as a starting point, you will notice various elements not yet included, such as step types, colours, and stats. This sub-section will cover those, based on which file you edit them in
+####  Player.bb
+This houses various flags of importance, if you want your character to use these, add your character to their switch case.
+
+* **Player_HasSuperModel **is a function that determines who has a unique super AND hyper model. If you add your character to this it will look for models with the shortname with an `s` and `h` prefix. i.e `stri.b3d` and `htri.b3d` for Trip would be needed.
+ 
+* **DeformCharacter_GetTheBoneEntities **is a function that lets you define special bones by name for a character model. This is usually used for jet bones in a lot of characters. If you look for bones that don't exist, the game will throw a Memory Access Violation.
+* **DeformCharacter_DeleteTheBoneEntities **is a function you need to update if you edited the previous. Since you turn the bones into entities in the above function, they need to be manually freed to avoid memory leaks.
+* **Player_UpdateBoneEntities** is the third bone entity function needed. This is where what you write the code for the entities you got. Usually this is enabling particles at a particular position on the character.
+
+* **Player_IsARobot** is a function that tells the game if the character is robotic. Its only affect is breath bubbles do not appear if you are a robot underwater.
+
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/c03257eb-8b8c-4af2-83b6-6d9d5e105193)
+
+### 3.4 - Rivals
 The last vital thing to add is a set of pre-defined rivals, as if not set, rival missions may crash.
 
 
