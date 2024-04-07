@@ -183,6 +183,8 @@ At the moment, the control tips for all of the skills will be empty. They will n
 Short versions of names are optional, as well as any unused skill slots.
 The second section determines whether the button prompt would ask you to hold the button
 2. Add a new row for your character for each skill you want to have a name for.
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/bc825266-f6f0-42ac-a8b5-b5413d6721bd)
+
 3. If any of your abilities rely on timers, you will need to add your character to the case in Game_Interface_Stage.bb's 
 ```
 Case CHAR_OME,CHAR_VEC,CHAR_TIA, CHAR_TRI:
@@ -286,6 +288,15 @@ Now chosen rivals will no longer crash.
 If you want your character to face Eggman Nega Instead of Eggman, add them to the `` function in `Objects_Enemies.bb`
 ![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/f6e398e7-b996-4955-bb83-f483d82fcac1)
 
+### 3.5 - Icons
+The last element needed now are character icons.
+Unlike mods, official character icons are stored in a two texture atlas, one for lives (Heads.png), and one for character select portraits (Characters.png).
+The Release 9 one is nearly full, only fitting one extra character. the plus fork edits this to have them double the height for futureproofing.
+You will need a photo editor to move it to the right place, as they should be in the numerical order.
 
+That's all! Hopefully this inspires some forks with new movesets or characters in the future.
 
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/5abdeab4-b6fe-41f8-8b3f-a7d1fe5b07f1)
+
+![image](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/e771b95d-ddc4-4aac-b910-d620c4337500)
 
