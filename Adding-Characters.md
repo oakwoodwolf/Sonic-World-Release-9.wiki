@@ -164,5 +164,47 @@ This will allow the flag to be active while Trip is in the double jump action.
 
 After following all this, you got a character with a distinct Jump Action and a Skill 1! Skill 2 and Skill 3 can be added the same way, just alter the Player_ActionHelpers.bb for it. That's the hardest part done!
 
+![ezgif com-optimize](https://github.com/oakwoodwolf/Sonic-World-Release-9/assets/12115201/d5875a26-46be-446e-8133-572223476166)
+
+### 2.3 - Control Tips
+At the moment, the control tips for all of the skills will be empty. They will need to be entered manually.
+1. Go to the CONTROLTIPS array `Game_Interface_IconDisplay.bb`. The options are:
+* `CONTROLTIPS$(TIP_JUMPA[CHAR_TRI])	= "Name" : TIP_HoldJUMPA[CHAR_TRI]=1` - Jump Action
+* `CONTROLTIPS$(TIP_ShortJUMPA[CHAR_SON])	= "Jump dash, hom"` - Jump Action (Short)
+* `CONTROLTIPS$(TIP_JUMPA2[CHAR_TRI])	= "Name" : TIP_HoldJUMPA[CHAR_TRI]=1` - Jump Action 2
+* `CONTROLTIPS$(TIP_ShortJUMPA2[CHAR_SON])	= "Jump dash, hom"` - Jump Action 2 (Short)
+* `CONTROLTIPS$(TIP_SKILL1[CHAR_EGG])	= "Aim / shoot" : TIP_HoldSKILL1[CHAR_EGG]=1` - Skill 1
+* `CONTROLTIPS$(TIP_SKILL1AIR[CHAR_STO])	= "Slap"` - Air Skill 1
+* `CONTROLTIPS$(TIP_SKILL2[CHAR_EGG])	= "Aim / shoot" : TIP_HoldSKILL1[CHAR_EGG]=1` - Skill 2
+* `CONTROLTIPS$(TIP_SKILL2AIR[CHAR_STO])	= "Tire"` - Air Skill 2
+* `CONTROLTIPS$(TIP_SKILL3[CHAR_EGG])	= "Laser" : TIP_HoldSKILL1[CHAR_EGG]=1` - Skill 3
+* `CONTROLTIPS$(TIP_SKILL3AIR[CHAR_STO])	= "Kick"` - Air Skill 3
+
+Short versions of names are optional, as well as any unused skill slots.
+The second section determines whether the button prompt would ask you to hold the button
+2. Add a new row for your character for each skill you want to have a name for.
+3. If any of your abilities rely on timers, you will need to add your character to the case in Game_Interface_Stage.bb's 
+```
+Case CHAR_OME,CHAR_VEC,CHAR_TIA, CHAR_TRI:
+					If p\ShootCooldownTimer>0 Then
+						Game\Interface\ShowCaution1Timer=0.01*secs#
+						DrawBetterNumber(p\ShootCooldownTimer/secs#, GAME_WINDOW_W-73*GAME_WINDOW_SCALE#, (66+36*i)*GAME_WINDOW_SCALE#, 0, 1)
+					EndIf
+```
+## 3 - Misc
+All the important parts are done, the other parts can come.
+### 3.1 - Voice
+Thanks to setting up the shortname earlier, voices should already in. Just put the voice files in Voices/TRI or whatever your shortname is.
+### 3.2 - Gallery
+The same goes for Gallery Music, MenuGalleryTRI.ogg in this case will play at the gallery if set in the sounds folder.
+Do note the gallery WILL crash, as the bio isn't set yet!
+1. Go to the Interface/Text folder and open Text_Bios.xml.
+2. in the list element, add a line like this: 
+`<item no="45" text="Put your bio here"/>`
+The item number refers to the characters constant/numerical id, and the text is the typical bio text.
+### 3.3 - Rivals
+The last vital thing to add is a set of pre-defined rivals, as if not set, rival missions may crash.
+
+
 
 
